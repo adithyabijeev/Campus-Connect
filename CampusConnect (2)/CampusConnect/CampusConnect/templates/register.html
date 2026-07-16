@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Register – CampusConnect</title>
+<meta name="description" content="Create your CampusConnect student account to register for competitions and courses across Kerala campuses."/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#04090f;--bg2:#071220;--bg3:#0a1a2e;
+  --surface:#0d2040;--surface2:#112650;--surface3:#162e5e;
+  --border:#1e3a6e;--border2:#2a4d8a;
+  --text:#e8f0fe;--text2:#a8bfe8;--text3:#6080b8;
+  --primary:#3b82f6;--primary2:#2563eb;--primary3:#1d4ed8;
+  --accent:#60a5fa;--accent2:#93c5fd;
+  --glow:rgba(59,130,246,0.18);--glow2:rgba(59,130,246,0.35);
+  --green:#10b981;--red:#ef4444;--gold:#f59e0b;
+  --radius:16px;--radius2:24px;
+  --tr:0.28s cubic-bezier(.4,0,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;display:flex;flex-direction:column;}
+
+/* BG */
+.bg-layer{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg-layer::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 20% 10%,rgba(37,99,235,.12) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 80%,rgba(59,130,246,.08) 0%,transparent 50%);
+  animation:bgPulse 12s ease-in-out infinite alternate;}
+@keyframes bgPulse{0%{opacity:.6}100%{opacity:1}}
+.bg-layer::after{content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(59,130,246,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,.03) 1px,transparent 1px);
+  background-size:60px 60px;}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);animation:float 18s ease-in-out infinite}
+.orb1{width:500px;height:500px;background:rgba(37,99,235,.07);top:-150px;left:-150px;animation-delay:0s}
+.orb2{width:350px;height:350px;background:rgba(59,130,246,.05);bottom:5%;right:-100px;animation-delay:-8s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(25px,-35px) scale(1.04)}}
+
+/* HEADER */
+.header{position:sticky;top:0;z-index:100;background:rgba(4,9,15,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav{display:flex;align-items:center;gap:1rem;padding:.75rem 1.5rem;max-width:1200px;margin:0 auto;}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.2rem;color:var(--text);text-decoration:none;}
+.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--primary2),var(--accent));border-radius:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 18px var(--glow2);}
+.logo span{background:linear-gradient(90deg,var(--accent2),var(--primary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.nav-back{margin-left:auto;padding:.55rem 1.1rem;border-radius:999px;border:1.5px solid var(--border2);background:transparent;color:var(--text2);cursor:pointer;font-size:.88rem;font-weight:600;transition:all var(--tr);font-family:'DM Sans',sans-serif;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;}
+.nav-back:hover{border-color:var(--primary);color:var(--accent);transform:translateY(-2px)}
+
+/* PAGE */
+.page{position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-content:center;padding:2rem 1rem 3rem;}
+
+/* CARD */
+.reg-card{width:min(560px,100%);background:var(--bg3);border:1.5px solid var(--border2);border-radius:var(--radius2);padding:2.5rem;box-shadow:0 40px 100px rgba(0,0,0,.7);animation:fadeUp .5s ease forwards;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+.reg-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem 1rem;border-radius:999px;background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.3);color:var(--accent2);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.2rem;}
+.reg-badge-dot{width:7px;height:7px;border-radius:50%;background:var(--primary);animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+.reg-title{font-size:1.9rem;font-weight:800;margin-bottom:.3rem;line-height:1.1}
+.reg-sub{color:var(--text3);font-size:.92rem;margin-bottom:1.8rem}
+
+/* PROGRESS */
+.progress-bar{height:4px;background:var(--surface2);border-radius:4px;margin-bottom:1.8rem;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--primary2),var(--accent));border-radius:4px;transition:width .4s ease}
+
+/* STEPS */
+.step{display:none}.step.active{display:block}
+.step-label{font-size:.78rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:1.2rem}
+
+/* FORM */
+.form-group{display:flex;flex-direction:column;gap:.3rem;margin-bottom:.9rem}
+.form-group label{font-size:.8rem;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.04em}
+.form-group input,.form-group select{
+  padding:.85rem 1rem;border-radius:12px;border:1.5px solid var(--border);
+  background:var(--surface2);font-size:.95rem;color:var(--text);
+  transition:all var(--tr);font-family:'DM Sans',sans-serif;outline:none;
+}
+.form-group input:focus,.form-group select:focus{border-color:var(--primary);box-shadow:0 0 0 4px var(--glow);background:var(--surface3)}
+.form-group input::placeholder{color:var(--text3)}
+.form-group select option{background:var(--bg3)}
+
+/* input with icon */
+.input-wrap{position:relative}
+.input-wrap input{padding-left:2.8rem;width:100%}
+.input-icon{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);color:var(--text3);pointer-events:none;font-size:1rem}
+
+.form-cols{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+
+/* Password strength */
+.pw-strength{height:3px;border-radius:3px;margin-top:.4rem;transition:all .3s ease;background:var(--border)}
+.pw-hint{font-size:.75rem;color:var(--text3);margin-top:.3rem}
+
+/* ALERT */
+.alert{padding:.85rem 1rem;border-radius:10px;margin-bottom:1rem;font-size:.88rem;display:none}
+.alert.show{display:block}
+.alert-success{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);color:#6ee7b7}
+.alert-error{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:#fca5a5}
+
+/* BUTTONS */
+.btn{padding:.8rem 1.4rem;border-radius:999px;border:1.5px solid var(--border2);background:transparent;color:var(--text);cursor:pointer;font-weight:600;font-size:.9rem;transition:all var(--tr);font-family:'DM Sans',sans-serif}
+.btn:hover{border-color:var(--primary);color:var(--accent);transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(135deg,var(--primary2),var(--primary3));color:#fff;border-color:transparent;box-shadow:0 4px 18px rgba(37,99,235,.4)}
+.btn-primary:hover{background:linear-gradient(135deg,var(--primary),var(--primary2));box-shadow:0 6px 26px rgba(59,130,246,.5);color:#fff}
+.btn-row{display:flex;gap:.7rem;margin-top:1rem}
+.btn-row .btn{flex:1}
+
+/* TERMS */
+.terms-check{display:flex;align-items:flex-start;gap:.7rem;margin:.5rem 0 1rem;font-size:.85rem;color:var(--text2)}
+.terms-check input[type=checkbox]{width:16px;height:16px;margin-top:2px;accent-color:var(--primary);flex-shrink:0}
+.terms-check a{color:var(--accent2);text-decoration:none;font-weight:600}
+.terms-check a:hover{text-decoration:underline}
+
+/* SUCCESS */
+.success-wrap{text-align:center;padding:1rem 0}
+.success-icon{font-size:4rem;margin-bottom:1rem}
+.success-wrap h2{font-size:1.6rem;font-weight:800;margin-bottom:.6rem}
+.success-wrap p{color:var(--text2);margin-bottom:1.5rem;font-size:.95rem}
+
+/* SIGNIN LINK */
+.signin-link{text-align:center;margin-top:1.2rem;font-size:.88rem;color:var(--text3)}
+.signin-link a{color:var(--accent2);font-weight:700;text-decoration:none}
+.signin-link a:hover{text-decoration:underline}
+
+@media(max-width:560px){
+  .reg-card{padding:1.8rem 1.2rem}
+  .form-cols{grid-template-columns:1fr}
+  .reg-title{font-size:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-layer"><div class="orb orb1"></div><div class="orb orb2"></div></div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="nav">
+    <a class="logo" href="/">
+      <div class="logo-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+        </svg>
+      </div>
+      <span>CampusConnect</span>
+    </a>
+    <a class="nav-back" href="/">← Back to Home</a>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="page">
+  <div class="reg-card">
+    <div class="reg-badge"><span class="reg-badge-dot"></span>Student Portal · Kerala</div>
+    <h1 class="reg-title">Create your account</h1>
+    <p class="reg-sub">Join thousands of students discovering events and courses across Kerala campuses.</p>
+
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:33%"></div></div>
+    <div id="alertBox"></div>
+
+    <!-- STEP 1: Personal Info -->
+    <div class="step active" id="step1">
+      <div class="step-label">Step 1 of 3 · Personal Information</div>
+      <div class="form-group">
+        <label>Full Name</label>
+        <div class="input-wrap">
+          <span class="input-icon">👤</span>
+          <input type="text" id="regName" placeholder="Your full name" autocomplete="name"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <div class="input-wrap">
+          <span class="input-icon">✉️</span>
+          <input type="email" id="regEmail" placeholder="your@email.com" autocomplete="email"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <div class="input-wrap">
+          <span class="input-icon">📱</span>
+          <input type="tel" id="regPhone" placeholder="+91 98XXX XXXXX" autocomplete="tel"/>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="nextStep(1)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: College Info -->
+    <div class="step" id="step2">
+      <div class="step-label">Step 2 of 3 · College Details</div>
+      <div class="form-group">
+        <label>College ID / Roll Number</label>
+        <div class="input-wrap">
+          <span class="input-icon">🪪</span>
+          <input type="text" id="regCollegeId" placeholder="e.g. CSE22001 or KTU/2022/CSE/001"/>
+        </div>
+      </div>
+      <div class="form-cols">
+        <div class="form-group">
+          <label>Branch / Department</label>
+          <input type="text" id="regBranch" placeholder="CSE, ECE, ME..."/>
+        </div>
+        <div class="form-group">
+          <label>Semester</label>
+          <select id="regSemester">
+            <option value="">Select semester</option>
+            <option>S1</option><option>S2</option><option>S3</option><option>S4</option>
+            <option>S5</option><option>S6</option><option>S7</option><option>S8</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Skills / Interests <span style="font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></label>
+        <div class="input-wrap">
+          <span class="input-icon">⚡</span>
+          <input type="text" id="regSkills" placeholder="e.g. coding, dance, music, design"/>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" onclick="prevStep(2)">← Back</button>
+        <button class="btn btn-primary" onclick="nextStep(2)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: Password -->
+    <div class="step" id="step3">
+      <div class="step-label">Step 3 of 3 · Set Password</div>
+      <div class="form-group">
+        <label>Password</label>
+        <div class="input-wrap">
+          <span class="input-icon">🔒</span>
+          <input type="password" id="regPassword" placeholder="Create a strong password" oninput="checkStrength(this.value)" autocomplete="new-password"/>
+        </div>
+        <div class="pw-strength" id="pwStrength"></div>
+        <span class="pw-hint" id="pwHint">Use 8+ characters with letters and numbers</span>
+      </div>
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <div class="input-wrap">
+          <span class="input-icon">🔒</span>
+          <input type="password" id="regConfirmPassword" placeholder="Repeat your password" autocomplete="new-password"/>
+        </div>
+      </div>
+      <label class="terms-check">
+        <input type="checkbox" id="termsCheck"/>
+        <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a> of CampusConnect.</span>
+      </label>
+      <div class="btn-row">
+        <button class="btn" onclick="prevStep(3)">← Back</button>
+        <button class="btn btn-primary" onclick="doRegister()" id="submitBtn">Create Account 🎉</button>
+      </div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="step" id="stepSuccess">
+      <div class="success-wrap">
+        <div class="success-icon">🎓</div>
+        <h2>You're all set!</h2>
+        <p>Your CampusConnect account has been created. You can now sign in and start exploring competitions and courses across Kerala.</p>
+        <a class="btn btn-primary" href="/" style="display:inline-block;text-decoration:none">Go to Homepage →</a>
+      </div>
+    </div>
+
+    <p class="signin-link" id="signinLink">Already have an account? <a href="/" onclick="event.preventDefault();window.location.href='/?signin=1'">Sign in here</a></p>
+  </div>
+</main>
+
+<script>
+let currentStep = 1;
+const totalSteps = 3;
+
+function showStep(n) {
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  document.getElementById('step' + n).classList.add('active');
+  document.getElementById('progressFill').style.width = ((n / totalSteps) * 100) + '%';
+  document.getElementById('alertBox').innerHTML = '';
+}
+
+function showAlert(msg, type='error') {
+  document.getElementById('alertBox').innerHTML = `<div class="alert alert-${type} show">${msg}</div>`;
+}
+
+function nextStep(from) {
+  if (from === 1) {
+    const name = document.getElementById('regName').value.trim();
+    const email = document.getElementById('regEmail').value.trim();
+    const phone = document.getElementById('regPhone').value.trim();
+    if (!name) { showAlert('Please enter your full name.'); return; }
+    if (!email || !email.includes('@')) { showAlert('Please enter a valid email address.'); return; }
+    if (!phone) { showAlert('Please enter your phone number.'); return; }
+    currentStep = 2; showStep(2);
+  } else if (from === 2) {
+    const cid = document.getElementById('regCollegeId').value.trim();
+    const branch = document.getElementById('regBranch').value.trim();
+    if (!cid) { showAlert('Please enter your College ID / Roll Number.'); return; }
+    if (!branch) { showAlert('Please enter your branch / department.'); return; }
+    currentStep = 3; showStep(3);
+  }
+}
+
+function prevStep(from) {
+  currentStep = from - 1;
+  showStep(currentStep);
+}
+
+function checkStrength(pw) {
+  const bar = document.getElementById('pwStrength');
+  const hint = document.getElementById('pwHint');
+  let score = 0;
+  if (pw.length >= 8) score++;
+  if (/[A-Z]/.test(pw)) score++;
+  if (/[0-9]/.test(pw)) score++;
+  if (/[^A-Za-z0-9]/.test(pw)) score++;
+  const colors = ['', '#ef4444', '#f59e0b', '#10b981', '#3b82f6'];
+  const labels = ['', 'Weak', 'Fair', 'Good', 'Strong 💪'];
+  bar.style.width = (score / 4 * 100) + '%';
+  bar.style.background = colors[score] || 'var(--border)';
+  hint.textContent = score > 0 ? `Password strength: ${labels[score]}` : 'Use 8+ characters with letters and numbers';
+}
+
+async function doRegister() {
+  const name = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const phone = document.getElementById('regPhone').value.trim();
+  const college_id = document.getElementById('regCollegeId').value.trim();
+  const branch = document.getElementById('regBranch').value.trim();
+  const semester = document.getElementById('regSemester').value;
+  const skills = document.getElementById('regSkills').value.trim();
+  const password = document.getElementById('regPassword').value;
+  const confirm = document.getElementById('regConfirmPassword').value;
+
+  if (!password || password.length < 6) { showAlert('Password must be at least 6 characters.'); return; }
+  if (password !== confirm) { showAlert('Passwords do not match.'); return; }
+  if (!document.getElementById('termsCheck').checked) { showAlert('Please accept the Terms of Service.'); return; }
+
+  const btn = document.getElementById('submitBtn');
+  btn.textContent = 'Creating account...'; btn.disabled = true;
+
+  try {
+    const res = await fetch('/api/student/register', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({name, email, password, branch, semester, skills, college_id, phone})
+    });
+    const data = await res.json();
+    if (data.success) {
+      document.getElementById('progressFill').style.width = '100%';
+      document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+      document.getElementById('stepSuccess').classList.add('active');
+      document.getElementById('signinLink').style.display = 'none';
+      document.getElementById('alertBox').innerHTML = '';
+    } else {
+      showAlert(data.message);
+      btn.textContent = 'Create Account 🎉'; btn.disabled = false;
+    }
+  } catch(e) {
+    showAlert('Network error. Please try again.');
+    btn.textContent = 'Create Account 🎉'; btn.disabled = false;
+  }
+}
+</script>
+</body>
+</html>
